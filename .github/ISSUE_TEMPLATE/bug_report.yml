@@ -1,0 +1,28 @@
+﻿name: Bug report
+description: Report a reproducible bug
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      placeholder: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      placeholder: Exact command / manifest / dataset layout
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / debug pack
+      placeholder: Paste key logs or attach debug_pack path
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: git commit hash

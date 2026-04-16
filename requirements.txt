@@ -1,0 +1,10 @@
+﻿# Core runtime for scripts
+# NOTE: many model-specific deps are installed by each model's setup_cmd
+
+requests>=2.31.0
+
+# Optional but commonly needed by built-in debug/bridging helpers
+numpy>=1.24
+Pillow>=9.5
+pycocotools>=2.0.7
+gdown>=5.2

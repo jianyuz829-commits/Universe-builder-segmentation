@@ -1,0 +1,3 @@
+interface:
+  display_name: "Universe Builder Segmentation"
+  short_description: "Automate multi-model segmentation benchmark loops"

@@ -1,0 +1,39 @@
+﻿name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Validate required files
+        run: |
+          test -f SKILL.md
+          test -f scripts/run_universe_builder.py
+          test -f scripts/repair_from_debug_pack.py
+          test -f references/manifest.example.json
+
+      - name: Compile scripts
+        run: |
+          python -m py_compile scripts/run_universe_builder.py
+          python -m py_compile scripts/repair_from_debug_pack.py
+
+      - name: Help output smoke
+        run: |
+          python scripts/run_universe_builder.py --help
+          python scripts/repair_from_debug_pack.py --help

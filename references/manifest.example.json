@@ -1,0 +1,52 @@
+{
+  "global": {
+    "hyperparams": {
+      "epochs": 100,
+      "epoch_size": 500,
+      "batch_size": 8,
+      "lr": 0.0005,
+      "seed": 3407
+    }
+  },
+  "datasets": [
+    {
+      "name": "dataset_a",
+      "path": "E:/datasets/segmentation/dataset_a"
+    },
+    {
+      "name": "dataset_b",
+      "path": "E:/datasets/segmentation/dataset_b"
+    }
+  ],
+  "models": [
+    {
+      "name": "model_a",
+      "repo_url": "https://github.com/example/model-a.git",
+      "repo_ref": "main",
+      "setup_cmd": "pip install -r requirements.txt",
+      "config": {
+        "template_path": "E:/templates/model_a_config.py.tpl",
+        "output_relpath": "configs/autogen/{dataset_name}.py"
+      },
+      "commands": {
+        "train": "python train.py --config {config_path}",
+        "eval": "python eval.py --config {config_path}",
+        "stats": "python tools/model_stats.py --config {config_path}"
+      },
+      "metrics": {
+        "miou": {
+          "source": "eval",
+          "regex": "mIoU\\s*[:=]\\s*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "params": {
+          "source": "stats",
+          "regex": "Params\\s*[:=]\\s*([0-9]+(?:\\.[0-9]+)?)"
+        },
+        "flops": {
+          "source": "stats",
+          "regex": "FLOPs\\s*[:=]\\s*([0-9]+(?:\\.[0-9]+)?)"
+        }
+      }
+    }
+  ]
+}
